@@ -1,5 +1,11 @@
 Giai đoạn 3–4: lưu trữ Neon, đọc tài liệu/lịch sử và thẻ học trực tuyến, AI tiếp tục tạm hoãn. Xem [vận hành](docs/PHASE3_OPERATIONS_VI.md), [đọc tài liệu](docs/PHASE3_READING_VI.md), [thẻ học](docs/PHASE4_STUDY_VI.md).
 
+## Dùng thử bản beta
+
+[Dùng thử DocuMind trên web](https://docu-mind-eight-sable.vercel.app/) · [Tải APK Android (build 1047)](https://github.com/ncdanh0311/DocuMind/releases/download/v1.0.0-beta.1-build.1047/DocuMind-1.0.0-beta.1-1047.apk)
+
+Các tính năng AI, gồm chat và tóm tắt, đang tạm tắt. Việc cài APK, cài đè bản cập nhật và đồng bộ tài liệu, flashcard với web vẫn chưa được nghiệm thu trên thiết bị Android thật.
+
 > Giai đoạn 1 dùng baseline Alembic mới. Trước khi chạy backend, xem [hướng dẫn giai đoạn 1](docs/PHASE1_IMPLEMENTATION_VI.md) để đặt SECRET_KEY riêng và dùng database PostgreSQL/pgvector mới. Baseline này không nâng cấp database cũ.
 
 <div align="center">

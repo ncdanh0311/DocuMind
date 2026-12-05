@@ -1,5 +1,11 @@
 Phases 3–4: Neon storage, document reading/history, and online flashcard review, with AI paused. See [operations](docs/PHASE3_OPERATIONS_VI.md), [reading](docs/PHASE3_READING_VI.md), and [study features](docs/PHASE4_STUDY_VI.md).
 
+## Try the beta
+
+[Try DocuMind on the web](https://docu-mind-eight-sable.vercel.app/) · [Download the Android APK (build 1047)](https://github.com/ncdanh0311/DocuMind/releases/download/v1.0.0-beta.1-build.1047/DocuMind-1.0.0-beta.1-1047.apk)
+
+AI features, including chat and summarization, are temporarily disabled. APK installation, in-place updates, and document and flashcard sync with the web are still awaiting verification on a physical Android device.
+
 > Phase 1 uses a fresh Alembic baseline. Before running the backend, follow [the Phase 1 setup guide](docs/PHASE1_IMPLEMENTATION_VI.md) to configure a unique SECRET_KEY and a new PostgreSQL/pgvector database. Existing databases are not migrated by this baseline.
 
 <div align="center">
