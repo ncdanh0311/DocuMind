@@ -1,169 +1,140 @@
-Phases 3–4: Neon storage, document reading/history, and online flashcard review, with AI paused. See [operations](docs/PHASE3_OPERATIONS_VI.md), [reading](docs/PHASE3_READING_VI.md), and [study features](docs/PHASE4_STUDY_VI.md).
-
-## Try the beta
-
-[Try DocuMind on the web](https://docu-mind-eight-sable.vercel.app/) · [Download the Android APK (build 1047)](https://github.com/ncdanh0311/DocuMind/releases/download/v1.0.0-beta.1-build.1047/DocuMind-1.0.0-beta.1-1047.apk)
-
-AI features, including chat and summarization, are temporarily disabled. APK installation, in-place updates, and document and flashcard sync with the web are still awaiting verification on a physical Android device.
-
-> Phase 1 uses a fresh Alembic baseline. Before running the backend, follow [the Phase 1 setup guide](docs/PHASE1_IMPLEMENTATION_VI.md) to configure a unique SECRET_KEY and a new PostgreSQL/pgvector database. Existing databases are not migrated by this baseline.
-
 <div align="center">
-<h1>
-  <img src="./assets/logo.png" alt="DocuMind Logo" width="250" /><br>
-  DOCUMIND
-</h1>
-
-**IBM Docling • BARTpho & ViT5 • PhoBERT & XLM-RoBERTa • Sentence Transformers**
-
----
-
-[![Flutter](https://img.shields.io/badge/Flutter-3.24+-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev)
-[![FastAPI](https://img.shields.io/badge/FastAPI-Latest-005571?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![Python](https://img.shields.io/badge/Python-3.12+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org)
-[![License](https://img.shields.io/badge/License-MIT-4fb320?style=for-the-badge)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-iOS%20|%20Android%20|%20Web-9944FF?style=for-the-badge)](#)
-[![Stars](https://img.shields.io/badge/Stars-21-ffcc33?style=for-the-badge&logo=github&logoColor=white)](#)
-
-<br/>
-
-> [!NOTE]
-> **Project Attribution & Reference:**
-> This repository is referenced and developed based on the project by **Doan Tan Minh Tan** ([@TanDoan1234](https://github.com/TanDoan1234)).
-
-<br/>
-
-> *DocuMind is an AI-powered personal notebook assistant designed to help students and researchers manage and summarize their documents efficiently using state-of-the-art Deep Learning models.*
-
-<br/>
-
-[**Get Started**](#development-setup) · [**AI Stack**](#ai--deep-learning-stack) · [**Features**](#product-demo) · [**Docs**](#documentation)
+  <img src="./assets/logo.png" alt="DocuMind logo" width="160" />
+  <h1>DocuMind</h1>
+  <p>Personal document notebooks and flashcard review for web and Android.</p>
+  <p><a href="https://docu-mind-eight-sable.vercel.app/">Try the web app</a> · <a href="https://github.com/ncdanh0311/DocuMind/releases/download/v1.0.0-beta.1-build.1047/DocuMind-1.0.0-beta.1-1047.apk">Download Android APK · build 1047</a> · <a href="./README_VN.md">Tiếng Việt</a></p>
 </div>
 
-<div align="center">
-  🌍 <b><a href="./README_VN.md">Vietnamese Version</a></b>
-</div>
+## About
 
----
+DocuMind helps students and researchers organize documents into notebooks, read extracted text and create flashcards linked to source passages. Review schedules and progress are stored on the server for use across clients.
 
-## Product Demo
+The current beta is `1.0.0-beta.1` (Android build `1047`). Web learning flows have been checked with a test account. Installation, in-place updates and web–Android synchronization still await verification on a physical Android device.
 
-<table align="center">
-  <tr>
-    <td align="center"><img src="./assets/onboarding.png" width="200px"/><br/><b>Onboarding</b></td>
-    <td align="center"><img src="./assets/login.png" width="200px"/><br/><b>Login</b></td>
-    <td align="center"><img src="./assets/register.png" width="200px"/><br/><b>Register</b></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="./assets/home.png" width="200px"/><br/><b>Home Screen</b></td>
-    <td align="center"><img src="./assets/notebook_list.png" width="200px"/><br/><b>Notebook List</b></td>
-    <td align="center"><img src="./assets/notebook_detail.png" width="200px"/><br/><b>Notebook Detail</b></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="./assets/ai_chat.png" width="200px"/><br/><b>AI Chat</b></td>
-    <td align="center"><img src="./assets/summary.png" width="200px"/><br/><b>Summary</b></td>
-    <td align="center"><img src="./assets/personal.png" width="200px"/><br/><b>Profile</b></td>
-  </tr>
-</table>
+**AI chat and summarization are temporarily disabled.** The beta supports text extraction from PDFs with a text layer, DOCX and UTF-8 TXT. Scanned PDFs require OCR, which is currently unavailable. Reviews require an internet connection.
 
-<p align="center"><i>And more features like Settings, Notifications...</i></p>
+## Quick start
 
----
+1. Open the [web app](https://docu-mind-eight-sable.vercel.app/) and register or sign in.
+2. Create a notebook and upload a PDF with selectable text, a DOCX or a UTF-8 TXT file.
+3. Open the document with **Đọc tài liệu**. Select a passage to create a source-linked flashcard, or open **Thẻ học và ôn tập** to create a card manually.
+4. Choose **Ôn thẻ đến hạn**, reveal the answer and select **Đã nhớ** or **Chưa nhớ**. The next review date and progress are saved to your account.
+5. Return to the notebook or reload the page to see the saved documents, cards and progress.
 
-## Purpose
+For Android, download the [signed beta APK](https://github.com/ncdanh0311/DocuMind/releases/download/v1.0.0-beta.1-build.1047/DocuMind-1.0.0-beta.1-1047.apk). The [release page](https://github.com/ncdanh0311/DocuMind/releases/tag/v1.0.0-beta.1-build.1047) includes the checksum and build manifest. Sign in with the same account to access server-side data. Physical-device installation and synchronization remain unverified.
 
-**DocuMind** is an AI-powered personal notebook assistant designed to help students and researchers manage and summarize their documents efficiently. By leveraging advanced **Deep Learning** techniques, DocuMind allows users to upload documents (PDF, Docx) and receive high-quality summaries and context-aware insights, ensuring accurate information processing.
+## What you can do
 
----
+- Organize documents in notebooks, upload files and download originals.
+- Read extracted text, search notebook content and reopen saved source versions.
+- Create, edit and delete flashcards, including cards linked to selected passages.
+- Review due cards and track daily progress and learning streaks.
+- Manage your account and recover access using email OTP.
 
-## 🧠 AI & Deep Learning Stack
+## Architecture
 
-The project applies state-of-the-art Deep Learning techniques to optimize Vietnamese document processing:
+| Component | Technology |
+| --- | --- |
+| Web | Next.js, React, TypeScript |
+| Mobile | Flutter |
+| API | FastAPI, SQLModel, Alembic |
+| Data | PostgreSQL with pgvector, Neon object storage in the cloud beta |
+| Deployment | Vercel, Render, GitHub Actions |
 
-- **Document Processing:** Uses [IBM Docling](https://github.com/DS4SD/docling) for advanced layout analysis and high-quality Markdown extraction from complex documents (PDF, Docx, Pptx).
-- **Large Language Models (LLM):** 
-  - **Summarization:** Evaluated using both [BARTpho](https://huggingface.co/vinai/bartpho-word) and [ViT5](https://huggingface.co/VietAI/vit5-base) for optimal performance.
-  - **Question Answering:** Comparative implementation of [PhoBERT](https://huggingface.co/vinai/phobert-base) and [XLM-RoBERTa](https://huggingface.co/facebook/xlm-roberta-base) for context-aware extraction.
+`backend/` contains the API, document processing and migrations. `web/` and `mobile/` contain the clients. `ai/` contains research and inference code, and `contracts/` contains shared fixtures. Operational guides live in `docs/`.
 
----
+The clients communicate with the FastAPI backend over HTTPS in the cloud. The API checks account ownership, stores metadata and review state in PostgreSQL, and accesses the private document bucket on the server. Text extraction runs on demand. The cloud beta keeps `AI_ENABLED=false`.
 
-## 📂 Directory layout
+## Local development
 
-```text
-DocuMind/
-├── mobile/                      ← Flutter mobile application
-├── backend/                     
-│   ├── app/                     ← Application logic (API, Core, Models)
-│   ├── processor/               ← AI Pipeline (Docling, Embedding, Summarizer)
-│   ├── main.py                  ← FastAPI entry point
-│   └── Dockerfile               ← Backend container definition
-├── docs/                        ← Setup guides and documentation
-├── tests/                       ← Backend & AI testing scripts
-├── ai/                          ← Pre-trained models and training results
-├── assets/                      ← Project assets (logos, demo screenshots)
-├── docker-compose.yml           ← Service orchestration (Backend & DB)
-├── pyproject.toml               ← Dependency management (uv)
-└── .env                         ← Environment variables (DB, Keys)
-```
+Requirements include Python 3.12.9+, uv, PostgreSQL with pgvector, Node.js 22 and Flutter for mobile development.
 
----
+1. Copy `.env.example` to `.env`. Configure a fresh PostgreSQL database, a unique `SECRET_KEY` and the allowed web origins in `CORS_ORIGINS`. Keep secrets outside version control.
+2. From the repository root, install backend dependencies, migrate the database and start the API.
 
-## 🛠️ Development Setup
-
-We provide two ways to set up the DocuMind development environment. Choose the one that best fits your workflow:
-
-*   🚀 **[Docker Setup Guide (Recommended)](./docs/docker_setup.md)**: Get up and running in minutes with a fully containerized environment (Backend + Database).
-*   🔧 **[Local Setup Guide](./docs/local_setup.md)**: Manual installation for those who want to run services directly on their machine.
-
-### Prerequisites
-- Python 3.12+
-- [uv](https://docs.astral.sh/uv/getting-started/installation/)
-- Flutter SDK (for mobile)
-
-### Backend Setup & Testing
-1. Install dependencies and sync the environment:
    ```bash
-   uv sync
-   ```
-2. Run AI validation tests (Models will be downloaded on first run):
-   - **Document Processing:** `uv run python tests/test_docling_processor.py`
-   - **Semantic Similarity:** `uv run python tests/test_embedding_service.py`
-   - **Summarization:** `uv run python tests/test_summarization.py`
-   - **AI Question Answering:** `uv run python tests/test_qa.py`
-
-3. Start the main server:
-   ```bash
-   uv run python backend/main.py
+   uv sync --frozen --only-group backend --only-group dev
+   uv run --no-sync alembic upgrade head
+   uv run --no-sync uvicorn backend.main:app --host 127.0.0.1 --port 8000
    ```
 
-### Mobile Setup
-1. Run the application:
+3. In another terminal, start the web app.
+
+   ```bash
+   cd web
+   npm ci
+   npm run dev
+   ```
+
+   Open http://localhost:3000. Set `NEXT_PUBLIC_API_URL=http://127.0.0.1:8000/api/v1` in `web/.env.local` if needed.
+
+4. To run mobile locally, use a backend address reachable from the device.
+
    ```bash
    cd mobile
-   flutter run
+   flutter pub get
+   flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000/api/v1
    ```
 
----
+   The example address is for an Android emulator. Physical devices need a reachable LAN address or an appropriate port forward.
 
-## 📚 Documentation
+Use a fresh database for the baseline migration. See the [Phase 1 guide](docs/PHASE1_IMPLEMENTATION_VI.md) for setup and existing database considerations. [Docker setup](docs/docker_setup.md) is also available.
 
-### Getting Started
-- 📖 **[Introduction](./docs/en/INSTALLATION.md#introduction)** - Learn what DocuMind offers.
-- ⚡ **[Quick Start](./docs/en/INSTALLATION.md#quick-start)** - Get up and running in 5 minutes.
-- 🔧 **[Installation](./docs/en/INSTALLATION.md#installation)** - Comprehensive setup guide.
+### Configuration
 
-### User Guide
-- 📱 **[Interface Overview](./docs/en/FEATURES.md#interface-overview)** - Understanding the layout.
-- 📚 **[Notebooks](./docs/en/FEATURES.md#notebooks)** - Organizing your research.
-- ✍️ **[Summarization](./docs/en/FEATURES.md#summarization)** - Document summary features.
-- 💬 **[AI Chat](./docs/en/FEATURES.md#chat)** - AI conversations with your files.
+| Variable | Purpose |
+| --- | --- |
+| `SECRET_KEY` | Random signing secret of at least 32 characters |
+| `DATABASE_URL_OVERRIDE` | PostgreSQL connection URL for the API |
+| `DATABASE_DIRECT_URL` | Direct database URL for migrations and backup operations |
+| `CORS_ORIGINS` | JSON array of allowed web origins |
+| `STORAGE_BACKEND` | `local` for local files or `neon_s3` for cloud storage |
+| `AI_ENABLED` | Keep `false` for the current beta |
+| `EMAIL_PROVIDER` | `smtp`, `brevo` or `gmail_api` for password reset email |
+| `NEXT_PUBLIC_API_URL` | Web API base URL, including `/api/v1` |
 
-### Advanced Topics
-- ⚙️ **[Document Processor](./docs/en/DOCUMENT_PROCESSOR.md)** - Technical deep-dive into document processing.
-- 🤖 **[AI Models](./docs/en/AI_MODELS.md)** - AI model configuration and details.
-- 📂 **[AI Directory](./docs/en/AI_DIRECTORY.md)** - Understanding the AI research folder.
-- 🚀 **[Deployment](./docs/en/DOCUMENT_PROCESSOR.md#deployment)** - Production deployment guides.
+Generate a signing secret with `python -c "import secrets; print(secrets.token_hex(32))"`. Configure provider credentials only on the backend. See `.env.example` for the complete variable list.
 
----
+### API health
 
-Phase 2 implementation, worker setup, offline models and benchmark: [docs/PHASE2_IMPLEMENTATION_VI.md](docs/PHASE2_IMPLEMENTATION_VI.md).
+- `GET /health` reports that the API process is responding.
+- `GET /ready` checks the database connection, migration revision and pgvector extension.
+- Interactive API documentation is available at `/docs` on the local backend.
+
+The Render Free service can spin down during inactivity. The first login after a pause may take roughly a minute while the service starts.
+
+## Verification
+
+```bash
+uv run --no-sync pytest
+```
+
+```bash
+cd web
+npm test
+npm run lint
+npm run build
+```
+
+```bash
+cd mobile
+flutter test
+```
+
+Database integration tests require a dedicated `TEST_DATABASE_URL` ending in `_test`. Tests may truncate its tables. See the [test setup](docs/PHASE1_IMPLEMENTATION_VI.md#kiểm-thử-cô-lập).
+
+GitHub Actions runs backend tests and migration checks, web lint and production build, and Flutter tests and APK builds. Signed beta builds require the release signing configuration. See the [release guide](docs/CLOUD_BETA_RELEASE_VI.md) for provenance and publication details.
+
+## Documentation
+
+- [Document reading and history](docs/PHASE3_READING_VI.md)
+- [Flashcards and review scheduling](docs/PHASE4_STUDY_VI.md)
+- [Storage, backup and operations](docs/PHASE3_OPERATIONS_VI.md)
+- [Cloud beta release guide](docs/CLOUD_BETA_RELEASE_VI.md)
+- [Gmail OTP configuration](docs/GMAIL_OTP_VI.md)
+- [AI pipeline and model setup](docs/PHASE2_IMPLEMENTATION_VI.md)
+- [Project roadmap](docs/PERSONAL_PROJECT_ROADMAP_VI.md)
+
+## Attribution
+
+DocuMind was originally based on the project by [Đoàn Tấn Minh Tân](https://github.com/TanDoan1234).

@@ -1,169 +1,140 @@
-Giai đoạn 3–4: lưu trữ Neon, đọc tài liệu/lịch sử và thẻ học trực tuyến, AI tiếp tục tạm hoãn. Xem [vận hành](docs/PHASE3_OPERATIONS_VI.md), [đọc tài liệu](docs/PHASE3_READING_VI.md), [thẻ học](docs/PHASE4_STUDY_VI.md).
-
-## Dùng thử bản beta
-
-[Dùng thử DocuMind trên web](https://docu-mind-eight-sable.vercel.app/) · [Tải APK Android (build 1047)](https://github.com/ncdanh0311/DocuMind/releases/download/v1.0.0-beta.1-build.1047/DocuMind-1.0.0-beta.1-1047.apk)
-
-Các tính năng AI, gồm chat và tóm tắt, đang tạm tắt. Việc cài APK, cài đè bản cập nhật và đồng bộ tài liệu, flashcard với web vẫn chưa được nghiệm thu trên thiết bị Android thật.
-
-> Giai đoạn 1 dùng baseline Alembic mới. Trước khi chạy backend, xem [hướng dẫn giai đoạn 1](docs/PHASE1_IMPLEMENTATION_VI.md) để đặt SECRET_KEY riêng và dùng database PostgreSQL/pgvector mới. Baseline này không nâng cấp database cũ.
-
 <div align="center">
-<h1>
-  <img src="./assets/logo.png" alt="DocuMind Logo" width="250" /><br>
-  DOCUMIND
-</h1>
-
-**IBM Docling • BARTpho & ViT5 • PhoBERT & XLM-RoBERTa • Sentence Transformers**
-
----
-
-[![Flutter](https://img.shields.io/badge/Flutter-3.24+-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev)
-[![FastAPI](https://img.shields.io/badge/FastAPI-Latest-005571?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![Python](https://img.shields.io/badge/Python-3.12+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org)
-[![License](https://img.shields.io/badge/License-MIT-4fb320?style=for-the-badge)](LICENSE)
-[![Nền tảng](https://img.shields.io/badge/Nền%20tảng-iOS%20|%20Android%20|%20Web-9944FF?style=for-the-badge)](#)
-[![Stars](https://img.shields.io/badge/Stars-21-ffcc33?style=for-the-badge&logo=github&logoColor=white)](#)
-
-<br/>
-
-> [!NOTE]
-> **Nguồn gốc dự án & Tham khảo:**
-> Dự án này được tham khảo và phát triển từ dự án của tác giả **Đoàn Tấn Minh Tân** ([@TanDoan1234](https://github.com/TanDoan1234)).
-
-<br/>
-
-> *DocuMind là trợ lý sổ tay cá nhân AI được thiết kế để giúp sinh viên và nhà nghiên cứu quản lý và tóm tắt tài liệu hiệu quả bằng các mô hình Deep Learning tiên tiến nhất.*
-
-<br/>
-
-[**Bắt đầu**](#cài-đặt-phát-triển) · [**Công nghệ AI**](#công-nghệ-ai--deep-learning) · [**Tính năng**](#demo-sản-phẩm) · [**Tài liệu**](#tài-liệu-hướng-dẫn)
+  <img src="./assets/logo.png" alt="Logo DocuMind" width="160" />
+  <h1>DocuMind</h1>
+  <p>Quản lý tài liệu theo sổ tay và ôn flashcard trên web, Android.</p>
+  <p><a href="https://docu-mind-eight-sable.vercel.app/">Dùng thử web</a> · <a href="https://github.com/ncdanh0311/DocuMind/releases/download/v1.0.0-beta.1-build.1047/DocuMind-1.0.0-beta.1-1047.apk">Tải APK Android · build 1047</a> · <a href="./README.md">English</a></p>
 </div>
 
-<div align="center">
-  🌍 <b><a href="./README.md">English Version</a></b>
-</div>
+## Giới thiệu
 
----
+DocuMind giúp sinh viên và người nghiên cứu tổ chức tài liệu vào sổ tay, đọc văn bản trích xuất và tạo flashcard gắn với đoạn nguồn. Lịch ôn và tiến độ được lưu trên máy chủ để sử dụng giữa các ứng dụng.
 
-## Demo Sản Phẩm
+Bản beta hiện tại là `1.0.0-beta.1` (Android build `1047`). Luồng học trên web đã được kiểm tra bằng tài khoản thử. Việc cài APK, cài đè và đồng bộ web–Android vẫn chờ nghiệm thu trên điện thoại thật.
 
-<table align="center">
-  <tr>
-    <td align="center"><img src="./assets/onboarding.png" width="200px"/><br/><b>Giới thiệu</b></td>
-    <td align="center"><img src="./assets/login.png" width="200px"/><br/><b>Đăng nhập</b></td>
-    <td align="center"><img src="./assets/register.png" width="200px"/><br/><b>Đăng ký</b></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="./assets/home.png" width="200px"/><br/><b>Trang chủ</b></td>
-    <td align="center"><img src="./assets/notebook_list.png" width="200px"/><br/><b>Danh sách vở bài tập</b></td>
-    <td align="center"><img src="./assets/notebook_detail.png" width="200px"/><br/><b>Chi tiết vở bài tập</b></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="./assets/ai_chat.png" width="200px"/><br/><b>Chat với AI</b></td>
-    <td align="center"><img src="./assets/summary.png" width="200px"/><br/><b>Tóm tắt tài liệu</b></td>
-    <td align="center"><img src="./assets/personal.png" width="200px"/><br/><b>Cá nhân</b></td>
-  </tr>
-</table>
+**Chat và tóm tắt bằng AI đang tạm tắt.** Bản beta đọc PDF có lớp chữ, DOCX và TXT UTF-8. PDF scan cần OCR, hiện chưa được hỗ trợ. Ôn tập cần kết nối Internet.
 
-<p align="center"><i>Và nhiều tính năng khác như Cài đặt, Thông báo...</i></p>
+## Bắt đầu sử dụng
 
----
+1. Mở [web DocuMind](https://docu-mind-eight-sable.vercel.app/), đăng ký hoặc đăng nhập.
+2. Tạo sổ tay và tải PDF có thể chọn văn bản, DOCX hoặc TXT UTF-8 lên.
+3. Chọn **Đọc tài liệu**, bôi đen đoạn văn để tạo thẻ gắn nguồn hoặc mở **Thẻ học và ôn tập** để nhập thẻ thủ công.
+4. Chọn **Ôn thẻ đến hạn**, xem đáp án rồi chọn **Đã nhớ** hoặc **Chưa nhớ**. Lịch ôn và tiến độ được lưu vào tài khoản.
+5. Tải lại trang để xem tài liệu, thẻ và tiến độ đã lưu.
 
-## Mục tiêu
+Trên Android, tải [APK beta có chữ ký](https://github.com/ncdanh0311/DocuMind/releases/download/v1.0.0-beta.1-build.1047/DocuMind-1.0.0-beta.1-1047.apk). [Trang phát hành](https://github.com/ncdanh0311/DocuMind/releases/tag/v1.0.0-beta.1-build.1047) có checksum và manifest. Dùng cùng tài khoản để truy cập dữ liệu trên máy chủ. Việc cài đặt và đồng bộ trên thiết bị thật vẫn chưa được nghiệm thu.
 
-**DocuMind** là trợ lý sổ tay cá nhân hỗ trợ bởi AI, được thiết kế để giúp sinh viên và nhà nghiên cứu quản lý và tóm tắt tài liệu một cách hiệu quả. Bằng cách tận dụng các kỹ thuật **Deep Learning** tiên tiến, DocuMind cho phép người dùng tải lên tài liệu (PDF, Docx) và nhận lại các bản tóm tắt chất lượng cao cùng các phân tích chuyên sâu, đảm bảo quá trình xử lý thông tin chính xác.
+## Tính năng
 
----
+- Tổ chức tài liệu theo sổ tay, tải lên và tải lại file gốc.
+- Đọc văn bản trích xuất, tìm nội dung trong sổ tay và mở phiên bản nguồn đã lưu.
+- Tạo, sửa, xóa flashcard và gắn thẻ với đoạn văn được chọn.
+- Ôn thẻ đến hạn, theo dõi tiến độ hằng ngày và chuỗi ngày học.
+- Quản lý tài khoản và khôi phục mật khẩu bằng OTP qua email.
 
-## 🧠 Công nghệ AI & Deep Learning
+## Kiến trúc
 
-Dự án áp dụng các kỹ thuật Deep Learning tiên tiến nhất để tối ưu hóa việc xử lý tài liệu tiếng Việt:
+| Thành phần | Công nghệ |
+| --- | --- |
+| Web | Next.js, React, TypeScript |
+| Mobile | Flutter |
+| API | FastAPI, SQLModel, Alembic |
+| Dữ liệu | PostgreSQL với pgvector, Neon object storage trên bản cloud beta |
+| Triển khai | Vercel, Render, GitHub Actions |
 
-- **Xử lý tài liệu:** Sử dụng [IBM Docling](https://github.com/DS4SD/docling) để phân tích bố cục (Layout Analysis) và trích xuất Markdown từ tài liệu phức tạp (PDF, Docx, Pptx).
-- **Mô hình ngôn ngữ lớn (LLM):** 
-  - **Tóm tắt văn bản:** Đánh giá và sử dụng cả [BARTpho](https://huggingface.co/vinai/bartpho-word) và [ViT5](https://huggingface.co/VietAI/vit5-base) để đạt hiệu quả tối ưu.
-  - **Hỏi đáp AI:** Triển khai so sánh giữa [PhoBERT](https://huggingface.co/vinai/phobert-base) và [XLM-RoBERTa](https://huggingface.co/facebook/xlm-roberta-base) cho việc trích xuất câu trả lời theo ngữ cảnh.
+`backend/` chứa API, xử lý tài liệu và migration. `web/` và `mobile/` chứa các ứng dụng khách. `ai/` chứa mã nghiên cứu và inference, còn `contracts/` chứa dữ liệu kiểm thử dùng chung. Hướng dẫn vận hành nằm trong `docs/`.
 
----
+Các ứng dụng kết nối FastAPI qua HTTPS trên cloud. API kiểm tra quyền sở hữu, lưu metadata và trạng thái ôn trong PostgreSQL, đồng thời truy cập bucket tài liệu riêng tư từ máy chủ. Văn bản được trích xuất khi người dùng yêu cầu. Bản beta cloud đặt `AI_ENABLED=false`.
 
-## 📂 Cấu trúc thư mục
+## Chạy trên máy local
 
-```text
-DocuMind/
-├── mobile/                      ← Ứng dụng di động Flutter
-├── backend/                     
-│   ├── app/                     ← Logic ứng dụng (API, Core, Models)
-│   ├── processor/               ← Pipeline AI (Docling, Embedding, Summarizer)
-│   ├── main.py                  ← Điểm khởi đầu FastAPI
-│   └── Dockerfile               ← Định nghĩa container Backend
-├── docs/                        ← Tài liệu hướng dẫn cài đặt
-├── tests/                       ← Các script kiểm thử Backend & AI
-├── ai/                          ← Các mô hình đã huấn luyện
-├── assets/                      ← Tài nguyên dự án (logo, ảnh demo)
-├── docker-compose.yml           ← Điều phối dịch vụ (Backend & DB)
-├── pyproject.toml               ← Quản lý thư viện (uv)
-└── .env                         ← Biến môi trường (DB, Keys)
-```
+Cần Python 3.12.9+, uv, PostgreSQL có pgvector, Node.js 22 và Flutter nếu chạy mobile.
 
----
+1. Sao chép `.env.example` thành `.env`. Cấu hình database PostgreSQL mới, `SECRET_KEY` riêng và các origin được phép trong `CORS_ORIGINS`. Giữ thông tin bí mật ngoài Git.
+2. Từ thư mục gốc, cài dependency backend, chạy migration và khởi động API.
 
-## 🛠️ Cài đặt Phát triển
-
-Chúng tôi cung cấp hai cách để thiết lập môi trường phát triển cho DocuMind. Hãy chọn cách phù hợp nhất với quy trình của bạn:
-
-*   🚀 **[Hướng dẫn chạy bằng Docker (Khuyên dùng)](./docs/docker_setup_vn.md)**: Khởi chạy dự án chỉ trong vài phút với môi trường đã đóng gói sẵn (Backend + Database).
-*   🔧 **[Hướng dẫn chạy Local](./docs/local_setup_vn.md)**: Cài đặt thủ công cho những ai muốn chạy các dịch vụ trực tiếp trên máy.
-
-### Yêu cầu tiên quyết
-- Python 3.12+
-- [uv](https://docs.astral.sh/uv/getting-started/installation/)
-- Flutter SDK (cho mobile)
-
-### Thiết lập & Kiểm thử Backend
-1. Cài đặt các thư viện và khởi tạo môi trường:
    ```bash
-   uv sync
-   ```
-2. Chạy các bài kiểm tra AI (Tự động tải model trong lần đầu):
-   - **Xử lý tài liệu:** `uv run python tests/test_docling_processor.py`
-   - **So sánh ngữ nghĩa:** `uv run python tests/test_embedding_service.py`
-   - **Tóm tắt văn bản:** `uv run python tests/test_summarization.py`
-   - **Hỏi đáp AI:** `uv run python tests/test_qa.py`
-
-3. Chạy server chính:
-   ```bash
-   uv run python backend/main.py
+   uv sync --frozen --only-group backend --only-group dev
+   uv run --no-sync alembic upgrade head
+   uv run --no-sync uvicorn backend.main:app --host 127.0.0.1 --port 8000
    ```
 
-### Thiết lập Mobile
-1. Chạy ứng dụng:
+3. Mở terminal khác để chạy web.
+
+   ```bash
+   cd web
+   npm ci
+   npm run dev
+   ```
+
+   Mở http://localhost:3000. Khi cần, đặt `NEXT_PUBLIC_API_URL=http://127.0.0.1:8000/api/v1` trong `web/.env.local`.
+
+4. Chạy mobile với địa chỉ API mà thiết bị truy cập được.
+
    ```bash
    cd mobile
-   flutter run
+   flutter pub get
+   flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000/api/v1
    ```
 
----
+   Địa chỉ ví dụ dành cho Android emulator. Điện thoại thật cần địa chỉ LAN truy cập được hoặc chuyển tiếp cổng phù hợp.
 
-## 📚 Tài liệu Hướng dẫn
+Dùng database mới cho migration baseline. Xem [hướng dẫn giai đoạn 1](docs/PHASE1_IMPLEMENTATION_VI.md) để cấu hình và xử lý database cũ. Có thêm [hướng dẫn Docker](docs/docker_setup_vn.md).
 
-### Bắt đầu nhanh
-- 📖 **[Giới thiệu](./docs/vi/INSTALLATION.md#introduction)** - Tìm hiểu về những gì DocuMind cung cấp.
-- ⚡ **[Bắt đầu nhanh](./docs/vi/INSTALLATION.md#quick-start)** - Khởi chạy dự án trong 5 phút.
-- 🔧 **[Cài đặt](./docs/vi/INSTALLATION.md#installation)** - Hướng dẫn thiết lập toàn diện.
+### Cấu hình
 
-### Hướng dẫn sử dụng
-- 📱 **[Tổng quan giao diện](./docs/vi/FEATURES.md#interface-overview)** - Hiểu về bố cục ứng dụng.
-- 📚 **[Vở bài tập](./docs/vi/FEATURES.md#notebooks)** - Cách tổ chức nghiên cứu của bạn.
-- ✍️ **[Tóm tắt tài liệu](./docs/vi/FEATURES.md#summarization)** - Các tính năng tóm tắt tự động.
-- 💬 **[AI Chat](./docs/vi/FEATURES.md#chat)** - Trò chuyện AI với tài liệu của bạn.
+| Biến | Công dụng |
+| --- | --- |
+| `SECRET_KEY` | Khóa ký ngẫu nhiên dài ít nhất 32 ký tự |
+| `DATABASE_URL_OVERRIDE` | URL PostgreSQL cho API |
+| `DATABASE_DIRECT_URL` | URL kết nối trực tiếp cho migration và sao lưu |
+| `CORS_ORIGINS` | Mảng JSON các origin web được phép |
+| `STORAGE_BACKEND` | `local` cho file cục bộ hoặc `neon_s3` cho cloud |
+| `AI_ENABLED` | Giữ `false` cho bản beta hiện tại |
+| `EMAIL_PROVIDER` | `smtp`, `brevo` hoặc `gmail_api` để gửi OTP |
+| `NEXT_PUBLIC_API_URL` | URL API cho web, gồm `/api/v1` |
 
-### Chủ đề nâng cao
-- ⚙️ **[Quy trình xử lý](./docs/vi/DOCUMENT_PROCESSOR.md)** - Phân tích kỹ thuật sâu về quy trình xử lý tài liệu.
-- 🤖 **[Mô hình AI](./docs/vi/AI_MODELS.md)** - Cấu hình và chi tiết về các model AI.
-- 📂 **[Hướng dẫn thư mục AI](./docs/vi/AI_DIRECTORY.md)** - Hiểu về thư mục nghiên cứu AI.
-- 🚀 **[Triển khai](./docs/vi/DOCUMENT_PROCESSOR.md#deployment)** - Hướng dẫn triển khai hệ thống.
+Tạo khóa bằng `python -c "import secrets; print(secrets.token_hex(32))"`. Chỉ cấu hình thông tin bí mật của nhà cung cấp trên backend. Xem `.env.example` để biết các biến còn lại.
 
----
+### Kiểm tra API
 
-Triển khai giai đoạn 2, chạy worker, import model offline và benchmark: [docs/PHASE2_IMPLEMENTATION_VI.md](docs/PHASE2_IMPLEMENTATION_VI.md).
+- `GET /health` kiểm tra tiến trình API đang phản hồi.
+- `GET /ready` kiểm tra kết nối database, revision migration và extension pgvector.
+- Tài liệu API tương tác có tại `/docs` trên backend local.
+
+Render Free có thể đưa dịch vụ vào trạng thái ngủ khi không có truy cập. Lần đăng nhập đầu sau thời gian nghỉ có thể mất khoảng một phút để khởi động dịch vụ.
+
+## Kiểm thử
+
+```bash
+uv run --no-sync pytest
+```
+
+```bash
+cd web
+npm test
+npm run lint
+npm run build
+```
+
+```bash
+cd mobile
+flutter test
+```
+
+Kiểm thử tích hợp cần `TEST_DATABASE_URL` trỏ đến database riêng có tên kết thúc bằng `_test`. Bộ test có thể xóa dữ liệu trong các bảng của database này. Xem [hướng dẫn kiểm thử](docs/PHASE1_IMPLEMENTATION_VI.md#kiểm-thử-cô-lập).
+
+GitHub Actions chạy test backend và kiểm tra migration, lint và build web, test Flutter và build APK. Bản beta có chữ ký cần cấu hình khóa phát hành. Xem [hướng dẫn phát hành](docs/CLOUD_BETA_RELEASE_VI.md).
+
+## Tài liệu
+
+- [Đọc tài liệu và lịch sử](docs/PHASE3_READING_VI.md)
+- [Flashcard và lịch ôn](docs/PHASE4_STUDY_VI.md)
+- [Lưu trữ, sao lưu và vận hành](docs/PHASE3_OPERATIONS_VI.md)
+- [Phát hành beta trên cloud](docs/CLOUD_BETA_RELEASE_VI.md)
+- [Cấu hình OTP qua Gmail](docs/GMAIL_OTP_VI.md)
+- [Pipeline và cấu hình mô hình AI](docs/PHASE2_IMPLEMENTATION_VI.md)
+- [Lộ trình dự án](docs/PERSONAL_PROJECT_ROADMAP_VI.md)
+
+## Nguồn gốc
+
+DocuMind được phát triển dựa trên dự án của [Đoàn Tấn Minh Tân](https://github.com/TanDoan1234).
